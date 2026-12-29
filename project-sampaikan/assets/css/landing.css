@@ -1,0 +1,25 @@
+/* Khusus landing page */
+html{scroll-behavior:smooth}
+.landing .nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:18px 20px}
+.landing .brand{padding:0}
+.nav nav{display:flex;align-items:center;gap:18px;font-weight:600}
+body.landing:not(.app) main{width:min(1100px,100% - 40px);margin:0 auto;padding:0;background:none;border:0;box-shadow:none}
+.landing main section{padding:36px 0}
+.landing main section>h2{font-size:22px;margin-bottom:18px}
+.landing .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding:56px 0}
+.landing .hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.2;letter-spacing:-.02em}
+.hero p{color:var(--abu);margin-bottom:20px;max-width:55ch}
+.tautan{margin-left:18px;font-weight:600}
+.tiket{border-top:5px solid var(--ungu);padding:26px}
+.tiket h2{font-size:22px}
+.tiket ul{list-style:none;border-top:1px dashed var(--garis);padding-top:14px}
+.tiket li{display:flex;align-items:center;gap:10px;margin-top:8px}
+.tiket .badge{width:82px;text-align:center}
+.alur{list-style:none;counter-reset:langkah}
+.alur li{counter-increment:langkah}
+.alur li::before{content:counter(langkah);display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:10px;background:#eef0ff;color:var(--ungu);font-weight:800}
+.alur p{color:var(--abu)}
+.kategori{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.kategori li{background:var(--putih);border:1px solid var(--garis);border-radius:99px;padding:8px 16px}
+.landing footer{text-align:center;color:var(--abu);padding:28px 20px;border-top:1px solid var(--garis);margin-top:30px}
+@media(max-width:760px){.landing .hero{grid-template-columns:1fr;gap:28px;padding:28px 0}}

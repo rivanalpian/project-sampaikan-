@@ -1,0 +1,97 @@
+/* SAMPAIKAN - desain global (light theme) */
+:root{--bg:#f5f6fa;--putih:#fff;--teks:#1f2233;--abu:#6b7085;--garis:#e8e9f1;
+--biru:#3b6ef5;--ungu:#7c4dff;--radius:14px;--bayang:0 2px 12px rgba(31,34,51,.05);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--teks);font-size:14px;line-height:1.6}
+a{color:var(--biru);text-decoration:none}
+h1{font-size:22px}h2{font-size:16px}
+
+/* Layout dashboard */
+body.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--putih);border-right:1px solid var(--garis);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:18px;font-weight:800;color:var(--teks);padding:0 12px 20px}
+.brand::before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:9px;background:linear-gradient(135deg,var(--biru),var(--ungu))}
+.menu{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--abu);font:inherit;font-weight:500;cursor:pointer;transition:.2s}
+.menu svg{width:18px;height:18px;flex:none}
+.menu:hover{background:var(--bg);color:var(--teks)}
+.menu.aktif{background:#eef0ff;color:var(--ungu);font-weight:700}
+.sidebar form{margin-top:auto;border-top:1px solid var(--garis);padding-top:10px}
+.content{padding:24px 28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.profil{display:flex;align-items:center;gap:10px;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--biru),var(--ungu))}
+.toggle{display:none}
+
+/* Komponen */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);box-shadow:var(--bayang);padding:18px}
+.card small{color:var(--abu)}.card strong{display:block;font-size:30px}
+.btn,button[type=submit]:not(.menu){display:inline-block;border:0;border-radius:10px;padding:10px 20px;background:var(--biru);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover,button[type=submit]:not(.menu):hover{filter:brightness(.92)}
+.btn:active,button[type=submit]:active{transform:scale(.98)}
+.btn-bahaya{background:#e0454f!important}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--putih);font:inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #dfe6ff;border-color:var(--biru)}
+:focus-visible{outline:2px solid var(--ungu)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--garis);white-space:nowrap}
+th{color:var(--abu);font-weight:600}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.badge-pending{background:#fff3da;color:#a86400}
+.badge-diproses{background:#e4edff;color:#2355c9}
+.badge-selesai{background:#e1f6e8;color:#197a42}
+.alert{padding:10px 14px;border-radius:10px;margin-bottom:8px}
+.alert-error{background:#fdeaec;color:#b3212c}
+.alert-ok{background:#e1f6e8;color:#197a42}
+
+/* Halaman login dan daftar */
+body:not(.app) main{width:min(420px,calc(100% - 32px));margin:6vh auto;background:var(--putih);border:1px solid var(--garis);border-radius:20px;box-shadow:0 12px 40px rgba(59,110,245,.09);padding:32px}
+body:not(.app) h1{margin-bottom:18px}
+body:not(.app) main p{margin-bottom:12px}
+body:not(.app) button[type=submit]{width:100%;margin-bottom:14px}
+
+/* Tablet dan smartphone */
+@media(max-width:900px){
+ body.app{display:block}
+ .sidebar{position:fixed;left:0;width:240px;z-index:10;transform:translateX(-100%);visibility:hidden;transition:.25s}
+ .sidebar.buka{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.15)}
+ .toggle{display:block;border:1px solid var(--garis);background:var(--putih);border-radius:10px;padding:6px 13px;font-size:18px;cursor:pointer}
+ .content{padding:18px 14px}
+ .profil span:last-child{display:none}
+}
+
+/* Grafik dan dashboard (Tahap 7) */
+.dua{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.card h2{margin-bottom:14px}
+.batang{display:flex;align-items:flex-end;gap:14px;height:190px}
+.batang div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.batang i{display:block;width:100%;max-width:34px;border-radius:8px 8px 0 0;background:linear-gradient(var(--ungu),var(--biru))}
+.batang small{font-size:12px}
+.donat{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center}
+.donat span{width:104px;height:104px;border-radius:50%;background:var(--putih);display:grid;place-items:center;font-size:26px;font-weight:800}
+.legenda{list-style:none}
+.legenda li{display:flex;justify-content:space-between;padding:3px 0}
+.aktivitas{list-style:none}
+.aktivitas li{padding:10px 0;border-bottom:1px solid var(--garis)}
+.aktivitas small{display:block}
+.kosong{color:var(--abu)}
+@media(max-width:1100px){.dua{grid-template-columns:minmax(0,1fr)}}
+
+/* Form dan detail (Tahap 8) */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px}
+.form label{display:block;font-weight:600}
+.form .penuh{grid-column:1/-1}
+.filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filter input,.filter select{width:auto;flex:1;min-width:150px}
+dt{color:var(--abu);margin-top:12px}dd{white-space:pre-line;overflow-wrap:anywhere}
+.foto{width:84px;height:84px;border-radius:50%;object-fit:cover}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+
+/* Grafik kategori (Tahap 9) */
+.kat{margin-bottom:10px}
+.kat div{display:flex;justify-content:space-between;gap:10px}
+.kat progress{width:100%;height:9px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--garis)}
+.kat progress::-webkit-progress-bar{background:var(--garis)}
+.kat progress::-webkit-progress-value{background:linear-gradient(90deg,var(--biru),var(--ungu));border-radius:9px}
+.kat progress::-moz-progress-bar{background:var(--biru)}
